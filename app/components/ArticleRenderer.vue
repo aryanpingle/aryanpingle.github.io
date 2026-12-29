@@ -6,11 +6,11 @@ import XKCD_IMAGE from "~/assets/frontpage/xkcd.png";
 import TABLE_TENNIS_IMAGE from "~/assets/frontpage/table-tennis.png";
 
 const HERO_TEXT = `
-Gongs of the _Gion Shoja_ bells echo the impermanence of all things. The color of the sala flowers reveals the truth that the prosperous must decline. But he is the exception. In this exclusive issue, we explore the life of billionaire playboy — and owner of **The Daily Pingle** — Aryan Pingle.
+Gongs of the _Gion Shoja_ bells echo the impermanence of all things. The color of the sala flowers reveals the truth that the prosperous must decline. But he is the exception. In this exclusive issue, we explore the life of billionaire playboy (and owner of **The Daily Pingle**) Aryan Pingle.
 
-While others cower behind platitudes of fake humility, 24 year old Pingle is refreshing in his bold proclamation of being 'Web Developer Extraordinaire', with the founding of this paper as his claim to fame. Despite the recent controversy surrounding his alleged fetishization of white-washed North-East Asian women two years older than him, he's more popular than ever — and his charismatic personality has won the hearts of billions around the world.
+While others cower behind platitudes of fake humility, 24 year old Pingle is refreshing in his bold proclamation of being 'Web Developer Extraordinaire', with the founding of this paper as his claim to fame. Despite the recent controversy surrounding his alleged fetishization of white-washed North-East Asian women two years older than him, he's more popular than ever, and his charismatic personality has won the hearts of billions around the world.
 
-It is challenging to pinpoint his forte — he is a talented web developer, but an equally skilled programming polyglot. He's not an athlete, but claims to be a top-class runner. He has a boyish charm paired with the face of a heartthrob, yet he is single. But one thing is for certain — he was NOT looking over the shoulder of the editor while this issue of **The Daily Pingle** was being drafted.
+It is challenging to pinpoint his forte: he is a talented web developer, but an equally skilled programming polyglot. He's not an athlete, but claims to be a top-class runner. He has a boyish charm paired with the face of a heartthrob, yet he is single. But one thing is for certain: he was NOT looking over the shoulder of the editor while this issue of **The Daily Pingle** was being drafted.
 
 When asked about his thoughts on the recent geopolitical crises, he had this to say: "Hey cutie, you look Asian. Are you 26 by any chance?".
 `;
@@ -18,9 +18,9 @@ When asked about his thoughts on the recent geopolitical crises, he had this to 
 const ZOMATO_TEXT = `
 Comparison with Bonaparte is inevitable, as Aryan Pingle's work experience is of modest size yet quite remarkable. He transformed Zomato's latest venture, [Nugget](https://nugget.com), into a technological marvel. He has made a name for himself as a full-stack developer; touching everything from the front-end to the back-end (not an innuendo). From revamping the core user experience on the client-side to working on the overall software infrastructure at Zomato, there seems to be nothing he can't do.
 
-And then he did it for a second time. Sources say senior executives brought him aboard Deepinder Goyal's latest venture (this time, in the art world) to leverage his enormous talent. Despite facing several challenges at [Quiet Art Movement](https://quietart.com), he built their software infrastructure from the ground up. He wasn't a part of the tech team — he WAS the tech team.
+And then he did it for a second time. Sources say senior executives brought him aboard Deepinder Goyal's latest venture (this time, in the art world) to leverage his enormous talent. Despite facing several challenges at [Quiet Art Movement](https://quietart.com), he built their software infrastructure from the ground up. He wasn't a part of the tech team; he WAS the tech team.
 
-And he's now going for a threepeat — Pingle is back at Zomato, this time in the legendary Web Platform team, being a "cross-functional innovator" in AI-enhanced products. He is "leveraging the power of automation" to deliver "key actionable insights". And other such phrases that compel you to [make toast in your bathtub](https://www.youtube.com/watch?v=w3nFWbRSYn8).
+And he's now going for a threepeat. Pingle is back at Zomato, this time in the legendary Web Platform team, being a "cross-functional innovator" in AI-enhanced products. He is "leveraging the power of automation" to deliver "key actionable insights". And other such phrases that compel you to [make toast in your bathtub](https://www.youtube.com/watch?v=w3nFWbRSYn8).
 `;
 
 const CONTACT_TEXT = `
@@ -30,13 +30,13 @@ But you can get in touch with the newspaper representatives on Instagram by send
 const WEBSITE_TEXT = `
 A bold claim by our editor-in-chief. But is there any truth to this statement? A closer look at the state of the web reveals that most websites prefer to have generic user interfaces that emphasize comfort over uniqueness. Think of the thousand [shadcn-inspired](https://ui.shadcn.com/) black and white _clean_ pages you have seen. A more appropriate adjective would be _sterilized_. Think of the brand logos that have been neutered in the recent past in the name of _minimalism_.
 
-But what is art, if not an expression to comfort the disturbed and disturb the comfortable? There's no sex appeal to something that's mass-produced — this holds as true for websites as it does for everything in nature. By definition, it's not sexy.
+But what is art, if not an expression to comfort the disturbed and disturb the comfortable? There's no sex appeal to something that's mass-produced. This holds as true for websites as it does for everything in nature. By definition, it's not sexy.
 
 We here at _The Daily Pingle_... we're bringing sexy back.
 `;
 
 const BLOG_TEXT = `
-That one scene from _The Social Network_ where Mark is downing a beer and writing a blog with _In Motion_ playing in the background — it has left a strong impression on neurodivergent young adults who fancy themselves the next Zuckerberg. But not the lame, real-life billionaire; just the cool in-movie counterpart.
+That one scene from _The Social Network_ where Mark is downing a beer and writing a blog with _In Motion_ playing in the background: it has left a strong impression on neurodivergent young adults who fancy themselves the next Zuckerberg. But not the lame, real-life billionaire; just the cool in-movie counterpart.
 
 If you were to replace the beer with Soju, you'd find an accurate depiction of how it felt to write these blogs.
 `;
