@@ -53,6 +53,14 @@ const innerPath = getSaloonOutlinePath({
     padding: 0.5rem 0;
   }
 
+  /*
+   * Shrink headlines in narrow columns so long words don't widen the page.
+   * Sized in vw, one rule per column count: 1 here, 2 and 3 below.
+   */
+  .frontpage-article :global(h1) {
+    font-size: min(2rem, 10vw);
+  }
+
   .byline {
     text-align: center;
     font-style: italic;
@@ -98,6 +106,16 @@ const innerPath = getSaloonOutlinePath({
   @media (min-width: 721px) {
     .frontpage-article {
       padding: 0.5rem 1rem;
+    }
+
+    .frontpage-article :global(h1) {
+      font-size: min(3.2rem, 4.8vw);
+    }
+  }
+
+  @media (min-width: 1201px) {
+    .frontpage-article :global(h1) {
+      font-size: min(3.2rem, 3.4vw);
     }
   }
 </style>
