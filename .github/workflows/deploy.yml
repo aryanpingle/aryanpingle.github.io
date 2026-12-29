@@ -1,4 +1,4 @@
-name: Deploy Nuxt to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -30,16 +30,16 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Generate static site
-        run: pnpm generate
+      - name: Build static site
+        run: pnpm build
 
       - name: Prevent Jekyll processing
-        run: touch .output/public/.nojekyll
+        run: touch dist/.nojekyll
 
       - name: Deploy to pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: pages
-          publish_dir: .output/public
+          publish_dir: dist
           cname: aryanpingle.com

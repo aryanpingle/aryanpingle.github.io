@@ -1,0 +1,92 @@
+---
+import { getEntry, render } from "astro:content";
+import { MEDIUM_DEVICE_BREAKPOINT, SMALL_DEVICE_BREAKPOINT } from "../utils";
+import { ARTICLES } from "../utils/frontpage";
+import Article from "./Article.astro";
+
+// The HTML holds the phone order; the script below moves articles into columns
+const articles = await Promise.all(
+  ARTICLES.sm[1]!.map(async (id) => {
+    const entry = (await getEntry("frontpage", id))!;
+    const { Content } = await render(entry);
+    return { id, data: entry.data, hasText: Boolean(entry.body?.trim()), Content };
+  }),
+);
+---
+
+<main class="frontpage">
+  <div class="frontpage_column">
+    {
+      articles.map(({ id, data, hasText, Content }) => (
+        <div class="frontpage_slot" data-article={id}>
+          <Article {...data}>
+            {hasText && (
+              <div class="article_body">
+                <Content />
+              </div>
+            )}
+          </Article>
+        </div>
+      ))
+    }
+  </div>
+  <div class="frontpage_column-divider" hidden></div>
+  <div class="frontpage_column" hidden></div>
+  <div class="frontpage_column-divider" hidden></div>
+  <div class="frontpage_column" hidden></div>
+</main>
+
+<!-- Inline on purpose: it has to run before the page is first drawn -->
+<script is:inline define:vars={{ ARTICLES, SMALL_DEVICE_BREAKPOINT, MEDIUM_DEVICE_BREAKPOINT }}>
+  const page = document.querySelector(".frontpage");
+  const columns = page.querySelectorAll(".frontpage_column");
+  const dividers = page.querySelectorAll(".frontpage_column-divider");
+  const slots = {};
+  page.querySelectorAll("[data-article]").forEach((slot) => (slots[slot.dataset.article] = slot));
+
+  const small = matchMedia(`(max-width: ${SMALL_DEVICE_BREAKPOINT}px)`);
+  const medium = matchMedia(`(max-width: ${MEDIUM_DEVICE_BREAKPOINT}px)`);
+
+  const arrange = () => {
+    const layout = ARTICLES[small.matches ? "sm" : medium.matches ? "md" : "lg"];
+    columns.forEach((column, index) => {
+      const ids = layout[index + 1] ?? [];
+      column.replaceChildren(...ids.map((id) => slots[id]));
+      column.hidden = ids.length === 0;
+      if (index > 0) dividers[index - 1].hidden = column.hidden;
+    });
+  };
+
+  arrange();
+  small.addEventListener("change", arrange);
+  medium.addEventListener("change", arrange);
+</script>
+
+<style>
+  .frontpage {
+    display: flex;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .frontpage_column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .frontpage_column-divider {
+    flex: 0;
+    border-left: 0.15rem solid currentColor;
+  }
+
+  .frontpage_slot + .frontpage_slot::before {
+    content: "";
+    display: block;
+    margin: 0.1rem 0;
+    border: 0.075rem dashed currentColor;
+    opacity: 0.25;
+  }
+</style>

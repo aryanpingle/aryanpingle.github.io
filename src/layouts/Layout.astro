@@ -1,0 +1,47 @@
+---
+import Divider from "../components/Divider.astro";
+import Masthead from "../components/Masthead.astro";
+import "../styles/global.css";
+
+const GA_ID = "G-589VVMHYMQ";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aryan Pingle</title>
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+    />
+
+    {/* Analytics only on the built site, so local visits aren't counted */}
+    {
+      import.meta.env.PROD && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+          <script is:inline define:vars={{ GA_ID }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+            gtag("config", GA_ID);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body>
+    <Masthead />
+    <slot />
+    <Divider style="margin: 0.2rem 0; margin-top: 0; border-style: dashed" />
+    <Divider style="margin: 0.2rem 0; margin-top: 0" />
+  </body>
+</html>

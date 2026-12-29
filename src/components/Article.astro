@@ -1,0 +1,140 @@
+---
+import { getSaloonOutlinePath } from "../utils";
+import FadedImage from "./FadedImage.astro";
+
+interface Props {
+  title?: string;
+  byline?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  link?: string;
+  linkText?: string;
+}
+
+const { title, byline, image, imageAlt = "", link, linkText } = Astro.props;
+
+const RY = 20;
+const PY = 10;
+const ASPECT_RATIO = 5;
+const outline = { width: 100, height: 100, radiusX: RY / ASPECT_RATIO, radiusY: RY };
+const outerPath = getSaloonOutlinePath(outline);
+const innerPath = getSaloonOutlinePath({
+  ...outline,
+  paddingX: PY / ASPECT_RATIO,
+  paddingY: PY,
+});
+---
+
+<article class="frontpage-article">
+  {title && <h1>{title}</h1>}
+  {byline && <div class="byline">{byline}</div>}
+  {image && <FadedImage src={image} alt={imageAlt} />}
+
+  <slot />
+
+  {
+    link && (
+      <a class="frontpage_article-link" href={link}>
+        <svg class="frontpage_article-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d={`${outerPath} ${innerPath}`} fill="black" fill-rule="evenodd" opacity="0.65" />
+          <path class="frontpage_article-svg-background" d={innerPath} fill="currentColor" opacity="0.25" />
+        </svg>
+        {linkText}
+      </a>
+    )
+  }
+</article>
+
+<style>
+  .frontpage-article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 0;
+  }
+
+  .byline {
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .frontpage_article-link {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem auto;
+    aspect-ratio: 5 / 1;
+    font-size: 1.2rem;
+    width: 100%;
+    max-width: 20rem;
+    color: inherit;
+    font-weight: 900;
+    font-family: "Playfair Display";
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .frontpage_article-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .frontpage_article-svg-background {
+    transition: all 250ms ease;
+  }
+
+  .frontpage_article-link:hover .frontpage_article-svg-background {
+    opacity: 0.15;
+  }
+
+  @media (min-width: 721px) {
+    .frontpage-article {
+      padding: 0.5rem 1rem;
+    }
+  }
+</style>
+
+<!-- The body comes from Markdown, so these can't be scoped -->
+<style is:global>
+  .article_body p:first-of-type:first-letter {
+    float: left;
+    margin-right: 0.25rem;
+    font-weight: bold;
+    font-size: 2lh;
+    line-height: 1;
+  }
+
+  .article_body p:not(:first-of-type) {
+    text-indent: 2rem;
+  }
+
+  .article_body a {
+    font-weight: 900;
+    color: currentColor;
+    text-decoration: underline;
+    background-color: hsl(39, 100%, 50%, 33%);
+    padding: 0 0.2rem;
+  }
+
+  .article_body h1 {
+    text-align: center;
+  }
+
+  @media (min-width: 721px) {
+    .article_body p:first-of-type:first-letter {
+      font-size: 3lh;
+    }
+
+    .article_body p:not(:first-of-type) {
+      text-indent: 3rem;
+    }
+  }
+</style>
