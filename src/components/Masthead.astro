@@ -1,22 +1,21 @@
 ---
 import { Image } from "astro:assets";
 import masthead from "../assets/masthead.webp";
-import Divider from "./Divider.astro";
 
 const isHome = Astro.url.pathname === "/";
 const Wrapper = isHome ? "div" : "a";
 ---
 
 <header>
-  <Divider style="margin: 0.2rem 0" />
-  <Divider style="margin: 0.2rem 0; border-style: dashed" />
+  <hr class="rule" />
+  <hr class="rule rule-dashed" />
 
   <Wrapper href={isHome ? undefined : "/"} class="masthead">
     <Image src={masthead} alt="The Daily Pingle" loading="eager" />
   </Wrapper>
 
-  <Divider style="margin: 0.2rem 0; border-style: dashed" />
-  <Divider style="margin: 0.2rem 0; margin-bottom: 0" />
+  <hr class="rule rule-dashed" />
+  <hr class="rule" style="margin-bottom: 0" />
 </header>
 
 <style>

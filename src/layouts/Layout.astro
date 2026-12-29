@@ -1,5 +1,4 @@
 ---
-import Divider from "../components/Divider.astro";
 import Masthead from "../components/Masthead.astro";
 import "../styles/global.css";
 
@@ -60,7 +59,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
   <body>
     <Masthead />
     <slot />
-    <Divider style="margin: 0.2rem 0; margin-top: 0; border-style: dashed" />
-    <Divider style="margin: 0.2rem 0; margin-top: 0" />
+    <hr class="rule rule-dashed" style="margin-top: 0" />
+    <hr class="rule" style="margin-top: 0" />
   </body>
 </html>

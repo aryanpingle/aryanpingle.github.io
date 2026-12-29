@@ -94,3 +94,14 @@ h2 {
   margin-top: 1.5rem;
   margin-bottom: 1rem;
 }
+
+/* Horizontal lines of the newspaper */
+.rule {
+  margin: 0.2rem 0;
+  border: 0.075rem solid currentColor;
+  color: inherit;
+}
+
+.rule-dashed {
+  border-style: dashed;
+}

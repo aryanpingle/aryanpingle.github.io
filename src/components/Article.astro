@@ -1,5 +1,4 @@
 ---
-import { getSaloonOutlinePath } from "../utils";
 import FadedImage from "./FadedImage.astro";
 
 interface Props {
@@ -13,16 +12,17 @@ interface Props {
 
 const { title, byline, image, imageAlt = "", link, linkText } = Astro.props;
 
-const RY = 20;
-const PY = 10;
-const ASPECT_RATIO = 5;
-const outline = { width: 100, height: 100, radiusX: RY / ASPECT_RATIO, radiusY: RY };
-const outerPath = getSaloonOutlinePath(outline);
-const innerPath = getSaloonOutlinePath({
-  ...outline,
-  paddingX: PY / ASPECT_RATIO,
-  paddingY: PY,
-});
+// Rectangle with scooped corners, drawn in a 100x100 box and stretched to 5:1
+const outline = (paddingX: number, paddingY: number) => {
+  const corner = "A 4 20 0 0 0";
+  return `M ${96 - paddingX} ${paddingY}
+    ${corner} ${100 - paddingX} ${20 + paddingY} V ${80 - paddingY}
+    ${corner} ${96 - paddingX} ${100 - paddingY} H ${4 + paddingX}
+    ${corner} ${paddingX} ${80 - paddingY} V ${20 + paddingY}
+    ${corner} ${4 + paddingX} ${paddingY} Z`;
+};
+const outerPath = outline(0, 0);
+const innerPath = outline(2, 10);
 ---
 
 <article class="frontpage-article">

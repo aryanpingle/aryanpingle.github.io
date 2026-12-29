@@ -1,12 +1,11 @@
 ---
 import { getEntry, render } from "astro:content";
-import { MEDIUM_DEVICE_BREAKPOINT, SMALL_DEVICE_BREAKPOINT } from "../utils";
-import { ARTICLES } from "../utils/frontpage";
+import { ARTICLES, MEDIUM_DEVICE_BREAKPOINT, SMALL_DEVICE_BREAKPOINT } from "../utils/frontpage";
 import Article from "./Article.astro";
 
 // The HTML holds the phone order; the script below moves articles into columns
 const articles = await Promise.all(
-  ARTICLES.sm[1]!.map(async (id) => {
+  ARTICLES.sm[0]!.map(async (id) => {
     const entry = (await getEntry("frontpage", id))!;
     const { Content } = await render(entry);
     return { id, data: entry.data, hasText: Boolean(entry.body?.trim()), Content };
@@ -50,7 +49,7 @@ const articles = await Promise.all(
   const arrange = () => {
     const layout = ARTICLES[small.matches ? "sm" : medium.matches ? "md" : "lg"];
     columns.forEach((column, index) => {
-      const ids = layout[index + 1] ?? [];
+      const ids = layout[index] ?? [];
       column.replaceChildren(...ids.map((id) => slots[id]));
       column.hidden = ids.length === 0;
       if (index > 0) dividers[index - 1].hidden = column.hidden;
