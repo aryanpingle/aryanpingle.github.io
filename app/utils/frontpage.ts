@@ -40,7 +40,7 @@ export const ARTICLES: Breakpoints = {
   },
   // Tablet
   md: {
-    "1": ["island", "blogs", "drinker", "contact", "xkcd"],
+    "1": ["island", "blogs", "drinker", "projects", "contact", "xkcd"],
     "2": ["hero", "eternal", "website", "table-tennis"],
   },
   // Desktop
