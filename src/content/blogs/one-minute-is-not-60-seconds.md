@@ -1,3 +1,6 @@
+---
+title: "One Minute is More Than 60 Seconds"
+---
 # One Minute is More Than 60 Seconds
 
 What's the difference between a 5 minute and a 30 minute commute to work? Surely, it must be 25 minutes. But is it not also the fatigue of being stuck in traffic? And the stress of waking up late, knowing you won't make it to the office in time? And the joy of reaching home quickly after a horrid day?

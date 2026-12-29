@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 const { Content } = await render(Astro.props.post);
 ---
 
-<Layout>
+<Layout title={Astro.props.post.data.title}>
   <main class="article_body2">
     <Content />
   </main>

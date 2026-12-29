@@ -4,6 +4,15 @@ import Masthead from "../components/Masthead.astro";
 import "../styles/global.css";
 
 const GA_ID = "G-589VVMHYMQ";
+const SITE_NAME = "Aryan Pingle";
+
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -11,8 +20,18 @@ const GA_ID = "G-589VVMHYMQ";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aryan Pingle</title>
+    <title>{pageTitle}</title>
+    <meta name="author" content={SITE_NAME} />
+    <link rel="canonical" href={url} />
+
+    {/* Preview card when a link is shared */}
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title ?? SITE_NAME} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL("/favicon.png", Astro.site)} />
+
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
