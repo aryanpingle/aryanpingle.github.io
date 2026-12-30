@@ -1,0 +1,65 @@
+---
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+
+// Rectangle with scooped corners, drawn in a 100x100 box and stretched to 5:1
+const outline = (paddingX: number, paddingY: number) => {
+  const corner = "A 4 20 0 0 0";
+  return `M ${96 - paddingX} ${paddingY}
+    ${corner} ${100 - paddingX} ${20 + paddingY} V ${80 - paddingY}
+    ${corner} ${96 - paddingX} ${100 - paddingY} H ${4 + paddingX}
+    ${corner} ${paddingX} ${80 - paddingY} V ${20 + paddingY}
+    ${corner} ${4 + paddingX} ${paddingY} Z`;
+};
+const outerPath = outline(0, 0);
+const innerPath = outline(2, 10);
+---
+
+<a class="link-button" href={href}>
+  <svg class="link-button_shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d={`${outerPath} ${innerPath}`} fill="black" fill-rule="evenodd" opacity="0.65" />
+    <path class="link-button_fill" d={innerPath} fill="currentColor" opacity="0.25" />
+  </svg>
+  <slot />
+</a>
+
+<style>
+  .link-button {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem auto;
+    aspect-ratio: 5 / 1;
+    font-size: 1.2rem;
+    width: 100%;
+    max-width: 20rem;
+    color: inherit;
+    font-weight: 900;
+    font-family: "Playfair Display";
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .link-button_shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .link-button_fill {
+    transition: all 250ms ease;
+  }
+
+  .link-button:hover .link-button_fill {
+    opacity: 0.15;
+  }
+</style>

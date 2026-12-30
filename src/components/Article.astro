@@ -1,5 +1,6 @@
 ---
 import FadedImage from "./FadedImage.astro";
+import LinkButton from "./LinkButton.astro";
 
 interface Props {
   title?: string;
@@ -11,18 +12,6 @@ interface Props {
 }
 
 const { title, byline, image, imageAlt = "", link, linkText } = Astro.props;
-
-// Rectangle with scooped corners, drawn in a 100x100 box and stretched to 5:1
-const outline = (paddingX: number, paddingY: number) => {
-  const corner = "A 4 20 0 0 0";
-  return `M ${96 - paddingX} ${paddingY}
-    ${corner} ${100 - paddingX} ${20 + paddingY} V ${80 - paddingY}
-    ${corner} ${96 - paddingX} ${100 - paddingY} H ${4 + paddingX}
-    ${corner} ${paddingX} ${80 - paddingY} V ${20 + paddingY}
-    ${corner} ${4 + paddingX} ${paddingY} Z`;
-};
-const outerPath = outline(0, 0);
-const innerPath = outline(2, 10);
 ---
 
 <article class="frontpage-article">
@@ -32,17 +21,7 @@ const innerPath = outline(2, 10);
 
   <slot />
 
-  {
-    link && (
-      <a class="frontpage_article-link" href={link}>
-        <svg class="frontpage_article-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d={`${outerPath} ${innerPath}`} fill="black" fill-rule="evenodd" opacity="0.65" />
-          <path class="frontpage_article-svg-background" d={innerPath} fill="currentColor" opacity="0.25" />
-        </svg>
-        {linkText}
-      </a>
-    )
-  }
+  {link && <LinkButton href={link}>{linkText}</LinkButton>}
 </article>
 
 <style>
@@ -57,7 +36,7 @@ const innerPath = outline(2, 10);
    * Shrink headlines in narrow columns so long words don't widen the page.
    * Sized in vw, one rule per column count: 1 here, 2 and 3 below.
    */
-  .frontpage-article :global(h1) {
+  h1 {
     font-size: min(2rem, 10vw);
   }
 
@@ -67,54 +46,18 @@ const innerPath = outline(2, 10);
     margin-bottom: 1rem;
   }
 
-  .frontpage_article-link {
-    display: flex;
-    position: relative;
-    justify-content: center;
-    align-items: center;
-    margin: 1rem auto;
-    aspect-ratio: 5 / 1;
-    font-size: 1.2rem;
-    width: 100%;
-    max-width: 20rem;
-    color: inherit;
-    font-weight: 900;
-    font-family: "Playfair Display";
-    text-align: center;
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .frontpage_article-svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .frontpage_article-svg-background {
-    transition: all 250ms ease;
-  }
-
-  .frontpage_article-link:hover .frontpage_article-svg-background {
-    opacity: 0.15;
-  }
-
   @media (min-width: 721px) {
     .frontpage-article {
       padding: 0.5rem 1rem;
     }
 
-    .frontpage-article :global(h1) {
+    h1 {
       font-size: min(3.2rem, 4.8vw);
     }
   }
 
   @media (min-width: 1201px) {
-    .frontpage-article :global(h1) {
+    h1 {
       font-size: min(3.2rem, 3.4vw);
     }
   }
@@ -140,10 +83,6 @@ const innerPath = outline(2, 10);
     text-decoration: underline;
     background-color: hsl(39, 100%, 50%, 33%);
     padding: 0 0.2rem;
-  }
-
-  .article_body h1 {
-    text-align: center;
   }
 
   @media (min-width: 721px) {
