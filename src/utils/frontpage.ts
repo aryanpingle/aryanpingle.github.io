@@ -8,7 +8,10 @@ export type ArticleId =
   | "website"
   | "blogs"
   | "projects"
-  | "table-tennis";
+  | "table-tennis"
+  | "best-animes"
+  | "best-films"
+  | "best-games";
 
 // Widest screen (in px) that still counts as a phone / tablet
 export const SMALL_DEVICE_BREAKPOINT = 720;
@@ -18,17 +21,31 @@ export const MEDIUM_DEVICE_BREAKPOINT = 1200;
 export const ARTICLES: Record<"sm" | "md" | "lg", ArticleId[][]> = {
   // Mobile
   sm: [
-    ["hero", "island", "blogs", "drinker", "eternal", "contact", "projects", "table-tennis", "website", "xkcd"],
+    [
+      "hero",
+      "island",
+      "blogs",
+      "best-animes",
+      "drinker",
+      "eternal",
+      "best-films",
+      "contact",
+      "projects",
+      "table-tennis",
+      "best-games",
+      "website",
+      "xkcd",
+    ],
   ],
   // Tablet
   md: [
-    ["island", "blogs", "drinker", "projects", "contact", "xkcd"],
-    ["hero", "eternal", "website", "table-tennis"],
+    ["island", "blogs", "best-animes", "drinker", "projects", "best-games", "contact", "table-tennis"],
+    ["hero", "best-films", "eternal", "xkcd", "website"],
   ],
   // Desktop
   lg: [
-    ["island", "eternal", "table-tennis", "projects"],
-    ["hero", "website", "contact"],
-    ["blogs", "drinker", "xkcd"],
+    ["island", "eternal", "best-films", "projects", "xkcd"],
+    ["hero", "table-tennis", "website"],
+    ["blogs", "best-animes", "drinker", "contact", "best-games"],
   ],
 };

@@ -1,0 +1,80 @@
+---
+import type { CollectionEntry } from "astro:content";
+import FadedImage from "./FadedImage.astro";
+
+interface Props {
+  label: string;
+  entries: NonNullable<CollectionEntry<"frontpage">["data"]["carousel"]>;
+}
+
+const { label, entries } = Astro.props;
+
+// The text isn't a Markdown body, so **bold** has to be handled here
+const bold = (text: string) => text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+---
+
+{/* Focusable, so the arrow keys can scroll it */}
+<div class="carousel" role="group" aria-label={label} tabindex="0">
+  {
+    entries.map(({ image, imageAlt, exposure, text }) => (
+      <div class="carousel_entry" style={`--exposure: ${exposure}`}>
+        <div class="carousel_poster">
+          <FadedImage src={image} alt={imageAlt} />
+        </div>
+        <p set:html={bold(text)} />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .carousel {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: currentColor transparent;
+  }
+
+  /* Narrower than a column, so the next entry peeks in */
+  .carousel_entry {
+    position: relative;
+    flex: 1 0 14rem;
+    box-sizing: border-box;
+    padding: 0 1rem 1rem;
+    text-align: center;
+  }
+
+  /* Same faint line as the one between articles */
+  .carousel_entry + .carousel_entry::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 1rem;
+    left: 0;
+    border: 0.075rem dashed currentColor;
+    opacity: 0.25;
+  }
+
+  .carousel_poster {
+    width: 11rem;
+    margin: 0 auto 1rem;
+  }
+
+  .carousel_poster :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    /* Printed on the paper: white parts let it show through */
+    filter: grayscale(1) brightness(var(--exposure)) contrast(1.25);
+  }
+
+  .carousel_poster :global(figure) {
+    mix-blend-mode: multiply;
+  }
+
+  .carousel_entry p {
+    margin: 0;
+    text-wrap: balance;
+  }
+</style>

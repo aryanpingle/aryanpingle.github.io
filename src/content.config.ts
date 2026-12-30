@@ -12,6 +12,17 @@ const frontpage = defineCollection({
       imageAlt: z.string().optional(),
       link: z.string().optional(),
       linkText: z.string().optional(),
+      carousel: z
+        .array(
+          z.object({
+            image: image(),
+            imageAlt: z.string(),
+            // Evens out how dark each poster prints
+            exposure: z.number(),
+            text: z.string(),
+          }),
+        )
+        .optional(),
     }),
 });
 

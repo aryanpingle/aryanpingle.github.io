@@ -2,6 +2,7 @@
 import { getEntry, render } from "astro:content";
 import { ARTICLES, MEDIUM_DEVICE_BREAKPOINT, SMALL_DEVICE_BREAKPOINT } from "../utils/frontpage";
 import Article from "./Article.astro";
+import Carousel from "./Carousel.astro";
 
 // The HTML holds the phone order; the script below moves articles into columns
 const articles = await Promise.all(
@@ -24,6 +25,7 @@ const articles = await Promise.all(
                 <Content />
               </div>
             )}
+            {data.carousel && <Carousel label={data.title!} entries={data.carousel} />}
           </Article>
         </div>
       ))
@@ -35,7 +37,7 @@ const articles = await Promise.all(
   <div class="frontpage_column" hidden></div>
 </main>
 
-<!-- Inline on purpose: it has to run before the page is first drawn -->
+{/* Inline on purpose: it has to run before the page is first drawn */}
 <script is:inline define:vars={{ ARTICLES, SMALL_DEVICE_BREAKPOINT, MEDIUM_DEVICE_BREAKPOINT }}>
   const page = document.querySelector(".frontpage");
   const columns = page.querySelectorAll(".frontpage_column");
@@ -72,6 +74,8 @@ const articles = await Promise.all(
 
   .frontpage_column {
     flex: 1;
+    /* Without this, a carousel would stretch its column instead of scrolling */
+    min-width: 0;
     display: flex;
     flex-direction: column;
   }
